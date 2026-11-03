@@ -23,11 +23,16 @@ Menus:
 
 To Install:
 
-    For all users, copy this file to:
-    /opt/Autodesk/shared/python
+    Copy all of the find_folder*.py files together into the same folder.
 
-    For a specific user, copy this file to:
-    /opt/Autodesk/user/<user name>/python
+    For all users, copy the files to:
+    /opt/Autodesk/shared/python/
+
+    For a specific user on Linux, copy the files to:
+    /home/<user_name>/flame/python/
+
+    For a specific user on Mac, copy the files to:
+    /Users/<user_name>/Library/Preferences/Autodesk/flame/python/
 """  # noqa: D205, D212, D415
 
 

@@ -14,12 +14,33 @@ Filter subdirectories of the current directory in Media Hub Files.  Useful when 
 |v1.X.X|Flame 2021 up to 2021.2|
 
 ## Installation
-To make available to all users on the workstation, copy `find_folder.py` to `/opt/Autodesk/shared/python`
+Download the latest release from [Github](https://github.com/khanrahan/find-folder/releases).
 
-For specific users, on Linux copy to `~/flame/python` or on Mac, copy to `~/Library/Preferences/Autodesk/flame/python` 
+Extract the zip and copy the `find-folder-#.#.#/` folder to the appropriate location below:
+
+### Flame 2025 and newer
+To make available to all users on the workstation, copy the folder to `/opt/Autodesk/shared/python/`
+
+For specific users, copy the folder to the appropriate path below...
+|Platform|Path|
+|---|---|
+|Linux|`/home/<user_name>/flame/python/`|
+|Mac|`/Users/<user_name>/Library/Preferences/Autodesk/flame/python/`|
+
+**Upgrading from an earlier v3.X.X release?** Delete the old single `find_folder.py` from your python folder first.  Otherwise Flame loads both copies and the menu item shows up twice.
+
+### Flame 2021 up to 2024.2
+These versions use the older v1.X.X and v2.X.X releases, which are a single script.
+
+To make available to all users on the workstation, copy the script to `/opt/Autodesk/shared/python/`
+
+For specific users, copy the script to `/opt/Autodesk/user/<user name>/python/`
+
+### Last Step
+Finally, inside of Flame, go to Flame (fish) menu `->` Python `->` Rescan Python Hooks
 
 ## Menus
  - Right-click selected folder in Media Hub Files -> `Find...` -> `Find Folder`
 
 ## Acknowledgments
-UI Templates courtesy of [pyflame.com](http://www.pyflame.com)
+PySide widgets from [pyflame-lib-knhn](https://github.com/khanrahan/pyflame-lib-knhn)
