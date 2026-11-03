@@ -101,16 +101,11 @@ class FindFolder:
         return None
 
     def get_folders(self) -> list[str]:
-        """Return all subdirectories in a folder."""
-        walker = os.walk(self.path_source)
-
-        root, dirs, files = next(walker)
-        del root
-        del files
-
-        results = [d for d in dirs if d[0] != '.']  # results unsorted
-
-        return results
+        """Return the names of the subdirectories that are not hidden."""
+        with os.scandir(self.path_source) as entries:
+            return [
+                entry.name for entry in entries
+                if entry.is_dir() and not entry.name.startswith('.')]
 
     def filter_list(self) -> None:
         """Hide the rows of the list that do not contain the find text."""
