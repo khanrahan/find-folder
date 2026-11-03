@@ -14,7 +14,7 @@ Filter subdirectories of the current directory in Media Hub Files.  Useful when 
 |v1.X.X|Flame 2021 up to 2021.2|
 
 ## Installation
-To make available to all users on the workstation, copy `find-folder.py` to `/opt/Autodesk/shared/python`
+To make available to all users on the workstation, copy `find_folder.py` to `/opt/Autodesk/shared/python`
 
 For specific users, on Linux copy to `~/flame/python` or on Mac, copy to `~/Library/Preferences/Autodesk/flame/python` 
 
