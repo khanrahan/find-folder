@@ -360,9 +360,20 @@ class FindFolder:
 
         def okay_button():
             """Close window and process the artist's selected subdirectory."""
+            selected = [
+                item for item in self.list_scroll.selectedItems()
+                if not item.isHidden()]
+
+            if not selected:
+                message_box = FlameMessageBox()
+                message_box.setText('Select a folder in the list first.')
+                message_box.setWindowTitle(TITLE_VERSION)
+                message_box.exec()
+                return
+
             self.window.close()
 
-            self.dest_folder = self.list_scroll.selectedItems()[0].text()
+            self.dest_folder = selected[0].text()
             self.dest_path = os.path.join(self.src_path, self.dest_folder)
 
             # introduced in flame 2021.2
