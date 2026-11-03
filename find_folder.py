@@ -12,9 +12,10 @@ Update Date: 09.05.24
 
 Description:
 
-    Searches for a subdirectory of the current directory in the Media Hub.  Useful for
-    navigating a folder that contains many many subfolders with long names but you have
-    a search term that would quickly find the folder you need.
+    Searches for a subdirectory of the current directory in the Media Hub.
+    Useful for navigating a folder that contains many many subfolders with long
+    names but you have a search term that would quickly find the folder you
+    need.
 
 Menus:
 
@@ -31,6 +32,7 @@ To Install:
 
 
 import os
+from typing import Any
 
 import flame
 from PySide6 import QtWidgets
@@ -52,15 +54,12 @@ class FindFolder:
     destination subdirectory the artist chooses.
     """
 
-    def __init__(self, selection):
-        """Ensure that only 1 folder is selected by the artist."""
-        self.message(TITLE_VERSION)
-        self.message(f'Script called from {__file__}')
+    def __init__(self, selection: tuple) -> None:
+        """Create instance and show the window for the selected folder."""
+        self._message(TITLE_VERSION)
+        self._message(f'Script called from {__file__}')
 
-        self.src_path = selection[0].path
-
-        self.dest_folder = ''
-        self.dest_path = ''
+        self.path_source = selection[0].path
 
         # Windows
         self._windows = {
@@ -74,16 +73,16 @@ class FindFolder:
         self._windows['main'].names = self.get_folders()
 
         # Window Signals
-        self._windows['main'].signal_find.connect(self.filter_list)
-        self._windows['main'].signal_ok.connect(self.okay_button)
-        self._windows['main'].signal_cancel.connect(self.cancel_button)
+        self._windows['main'].signal_find.connect(self._on_find_change)
+        self._windows['main'].signal_ok.connect(self._on_ok_clicked)
+        self._windows['main'].signal_cancel.connect(self._on_cancel_clicked)
 
         self._windows['main'].show()
 
     @staticmethod
-    def message(string):
-        """Print message to shell window and append global MESSAGE_PREFIX."""
-        print(' '.join([MESSAGE_PREFIX, string]))
+    def _message(text: str) -> None:
+        """Print message to shell window and prepend global MESSAGE_PREFIX."""
+        print(' '.join([MESSAGE_PREFIX, text]))
 
     @staticmethod
     def _get_flame_parent() -> QtWidgets.QWidget | None:
@@ -98,12 +97,12 @@ class FindFolder:
         for widget in QtWidgets.QApplication.topLevelWidgets():
             if widget.objectName() == 'CF Main Window':
                 return widget
-        FindFolder.message('Could not find Flame main window!')
+        FindFolder._message('Could not find Flame main window!')
         return None
 
-    def get_folders(self):
+    def get_folders(self) -> list[str]:
         """Return all subdirectories in a folder."""
-        walker = os.walk(self.src_path)
+        walker = os.walk(self.path_source)
 
         root, dirs, files = next(walker)
         del root
@@ -113,11 +112,16 @@ class FindFolder:
 
         return results
 
-    def okay_button(self):
-        """Close window and process the artist's selected subdirectory."""
-        selected = self._windows['main'].name_selected
+    def filter_list(self) -> None:
+        """Hide the rows of the list that do not contain the find text."""
+        main = self._windows['main']
+        main.rows_hidden = [main.find not in name for name in main.names]
 
-        if selected is None:
+    def _on_ok_clicked(self) -> None:
+        """Handle OK button: close and go to the selected subdirectory."""
+        name_selected = self._windows['main'].name_selected
+
+        if name_selected is None:
             PyFlameMessageWindow.error(
                 'Select a folder in the list first.',
                 self._windows['main'],
@@ -126,38 +130,40 @@ class FindFolder:
 
         self._windows['main'].close()
 
-        self.dest_folder = selected
-        self.dest_path = os.path.join(self.src_path, self.dest_folder)
+        folder_destination = name_selected
+        path_destination = os.path.join(self.path_source, folder_destination)
 
         # introduced in flame 2021.2
-        flame.mediahub.files.set_path(self.dest_path)
+        flame.mediahub.files.set_path(path_destination)
 
-        self.message(f'MediaHub path changed to {self.dest_path}')
-        self.message('Done!')
+        self._message(f'MediaHub path changed to {path_destination}')
+        self._message('Done!')
 
-    def cancel_button(self):
-        """Do when cancel button is pressed."""
+    def _on_cancel_clicked(self) -> None:
+        """Handle Cancel button: close without changing the Media Hub path."""
         self._windows['main'].close()
-        self.message('Cancelled!')
+        self._message('Cancelled!')
 
-    def filter_list(self):
-        """Updates the results list when anything is typed in the Find bar."""
-        main = self._windows['main']
-        main.rows_hidden = [main.find not in name for name in main.names]
+    def _on_find_change(self) -> None:
+        """Handle a change to the find text: refilter the list."""
+        self.filter_list()
 
 
-def scope_folders(selection):
-    """Determine if selection is a folder in the Media Hub > Files tab."""
+def scope_selection_media_hub(selection: tuple) -> bool:
+    """Return bool for whether selection is a single Media Hub Files folder."""
     valid_objects = (flame.PyMediaHubFilesFolder,)
 
-    return (len(selection) == 1 and isinstance(selection[0], valid_objects))
+    return len(selection) == 1 and isinstance(selection[0], valid_objects)
 
 
-def get_mediahub_files_custom_ui_actions():
-    """Python hook to add custom item to right click menu in MediaHub."""
-    return [{'name': 'Find...',
-             'actions': [{'name': 'Find Folder',
-                          'isVisible': scope_folders,
-                          'execute': FindFolder,
-                          'minimumVersion': '2025'}]
-            }]
+def get_mediahub_files_custom_ui_actions() -> list[dict[str, Any]]:
+    """Add right click menu item to Media Hub Files."""
+    menu_name = 'Find...'
+    action = {
+        'name': 'Find Folder',
+        'isVisible': scope_selection_media_hub,
+        'execute': FindFolder,
+        'minimumVersion': '2025'
+    }
+    menu = {'name': menu_name, 'actions': [action]}
+    return [menu]
