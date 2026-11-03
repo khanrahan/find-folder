@@ -2,13 +2,13 @@
 Script Name: Find Folder
 Written by: Kieran Hanrahan
 
-Script Version: 3.0.0
+Script Version: 3.0.1
 Flame Version: 2025
 
 URL: http://github.com/khanrahan/find-folder
 
 Creation Date: 07.22.22
-Update Date: 09.05.24
+Update Date: 12.19.26
 
 Description:
 
@@ -40,7 +40,7 @@ from find_folder_pyflame_window_message import PyFlameWindowMessage
 from find_folder_window_main import WindowMain
 
 TITLE = 'Find Folder'
-VERSION_INFO = (3, 0, 0)
+VERSION_INFO = (3, 0, 1)
 VERSION = '.'.join([str(num) for num in VERSION_INFO])
 TITLE_VERSION = f'{TITLE} v{VERSION}'
 MESSAGE_PREFIX = '[PYTHON]'
