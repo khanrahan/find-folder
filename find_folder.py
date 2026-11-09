@@ -28,7 +28,7 @@ To Install:
 
     For a specific user, copy this file to:
     /opt/Autodesk/user/<user name>/python
-"""
+"""  # noqa: D205, D212, D415
 
 
 import os
