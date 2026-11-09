@@ -10,7 +10,7 @@ from find_folder_pyflame_button import PyFlameButton
 from find_folder_pyflame_label import PyFlameLabel
 from find_folder_pyflame_line_edit import PyFlameLineEdit
 from find_folder_pyflame_list_widget import PyFlameListWidget
-from find_folder_window_mixin import WindowMixin
+from find_folder_pyflame_window_mixin import WindowMixin
 
 
 class WindowMain(WindowMixin, QtWidgets.QWidget):
@@ -63,6 +63,14 @@ class WindowMain(WindowMixin, QtWidgets.QWidget):
         self._layouts = {}
         self._init_window()
 
+    def _on_ok_clicked(self) -> None:
+        """Emit signal_ok, dropping the checked state clicked passes."""
+        self.signal_ok.emit()
+
+    def _on_cancel_clicked(self) -> None:
+        """Emit signal_cancel, dropping the checked state clicked passes."""
+        self.signal_cancel.emit()
+
     def _init_labels(self) -> None:
         """Initialize all label widgets used in the window."""
         self._labels['find'] = PyFlameLabel('Find')
@@ -81,10 +89,10 @@ class WindowMain(WindowMixin, QtWidgets.QWidget):
 
     def _init_buttons(self) -> None:
         """Initialize all button widgets used in the window."""
-        self._buttons['ok'] = PyFlameButton(
-            'Ok', self.signal_ok.emit, button_color='blue')
-        self._buttons['cancel'] = PyFlameButton(
-            'Cancel', self.signal_cancel.emit)
+        self._buttons['ok'] = PyFlameButton('Ok', button_color='blue')
+        self._buttons['ok'].clicked.connect(self._on_ok_clicked)
+        self._buttons['cancel'] = PyFlameButton('Cancel')
+        self._buttons['cancel'].clicked.connect(self._on_cancel_clicked)
 
     def _init_layouts(self) -> None:
         """Initialize and configure all layout managers for the window."""

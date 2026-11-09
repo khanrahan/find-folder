@@ -1,9 +1,9 @@
 """PyFlame List Widget Module.
 
-Script Version: 1.2.0
+Script Version: 3.0.1
 URL: http://www.github.com/khanrahan/
 Creation Date: 11.02.26
-Update Date: 11.02.26
+Update Date: 11.09.26
 
 Description:
     This module provides the PyFlameListWidget widget class for creating

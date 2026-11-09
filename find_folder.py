@@ -37,7 +37,7 @@ from typing import Any
 import flame
 from PySide6 import QtWidgets
 
-from find_folder_pyflame_message_window import PyFlameMessageWindow
+from find_folder_pyflame_window_message import PyFlameWindowMessage
 from find_folder_window_main import WindowMain
 
 TITLE = 'Find Folder'
@@ -117,7 +117,7 @@ class FindFolder:
         name_selected = self._windows['main'].name_selected
 
         if name_selected is None:
-            PyFlameMessageWindow.error(
+            PyFlameWindowMessage.error(
                 'Select a folder in the list first.',
                 self._windows['main'],
                 title=TITLE_VERSION)
