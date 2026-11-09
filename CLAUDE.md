@@ -28,11 +28,12 @@ loads every `find_folder*.py` from one folder.
 - Windows: `_window_main` (`WindowMain`). It emits Qt signals; the controller
   connects them and pushes data in through properties.
 - Widgets: `_pyflame_button`, `_pyflame_colors`, `_pyflame_label`,
-  `_pyflame_line_edit`, `_pyflame_list_widget`, `_pyflame_message_window`
-  plus `_window_mixin` are copies of the pyflame-lib-knhn library
+  `_pyflame_line_edit`, `_pyflame_list_widget`, `_pyflame_window_message`
+  plus `_pyflame_window_mixin` are copies of the pyflame-lib-knhn library
   (`../pyflame-lib-knhn/`), with only their imports renamed
-  (`pyflame_window_mixin` -> `_window_mixin`, `pyflame_*` -> `_pyflame_*`).
-  Fix them there first, then copy across.
+  (`pyflame_*` -> `find_folder_pyflame_*`). Fix them there first, then copy
+  across. Buttons have no callback: connect `clicked` to a small method that
+  emits the window signal.
 - Library copies come from the library's `master` branch. To check one,
   apply the same import renames to the library file and `diff` it against
   the copy; only an empty diff means it is current.
@@ -57,4 +58,5 @@ loads every `find_folder*.py` from one folder.
   `pyproject.toml`; the header and `VERSION_INFO` are both required. Bump all
   three together, along with `Update Date`. `tests/test_version.py` checks
   they match.
-- `FindFolder._windows` stays a dict keyed `'parent'`, `'main'`.
+- `FindFolder._windows` stays a dict keyed `'parent'`, `'main'`. The parent
+  comes from `WindowMain.get_flame_parent()`; don't add a controller copy.
