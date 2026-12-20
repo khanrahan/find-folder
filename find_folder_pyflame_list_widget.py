@@ -1,9 +1,9 @@
 """PyFlame List Widget Module.
 
-Script Version: 3.0.1
+Script Version: 3.1.0
 URL: http://www.github.com/khanrahan/
 Creation Date: 11.02.26
-Update Date: 11.09.26
+Update Date: 12.14.26
 
 Description:
     This module provides the PyFlameListWidget widget class for creating
@@ -58,10 +58,10 @@ class PyFlameListWidget(QtWidgets.QListWidget):
         self.setStyleSheet(f"""
             QListWidget {{
                 color: {PyFlameColors.TEXT_PRIMARY};
-                background-color: rgb(42, 42, 42);
-                alternate-background-color: rgb(45, 45, 45);
+                background-color: {PyFlameColors.BG_LIST};
+                alternate-background-color: {PyFlameColors.BG_LIST_ALTERNATE};
                 outline: none;
                 font: 14px 'Discreet'}}
             QListWidget::item:selected {{
                 color: {PyFlameColors.TEXT_SELECTED};
-                background-color: rgb(71, 71, 71)}}""")
+                background-color: {PyFlameColors.BG_MEDIUM}}}""")
