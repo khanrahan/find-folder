@@ -153,7 +153,7 @@ class WindowMain(WindowMixin, QtWidgets.QWidget):
 
     @property
     def find(self) -> str:
-        """Get or set the text in the find field."""
+        """The text in the find field. Can be set."""
         return self._line_edits['find'].text()
 
     @find.setter
@@ -169,7 +169,7 @@ class WindowMain(WindowMixin, QtWidgets.QWidget):
 
     @property
     def names(self) -> list[str]:
-        """Get or set the names in the list, hidden or not.
+        """The names in the list, hidden or not. Can be set.
 
         The setter replaces the list contents and sorts them.  The getter
         returns the names in the sorted order shown on screen, which is the
@@ -185,7 +185,7 @@ class WindowMain(WindowMixin, QtWidgets.QWidget):
 
     @property
     def rows_hidden(self) -> list[bool]:
-        """Get or set which rows of the list are hidden.
+        """Which rows of the list are hidden. Can be set.
 
         One bool per row, aligned with names.  True hides the row.
         """
@@ -198,7 +198,7 @@ class WindowMain(WindowMixin, QtWidgets.QWidget):
 
     @property
     def name_selected(self) -> str | None:
-        """Get the text of the first selected row that is not hidden.
+        """The text of the first selected row that is not hidden.
 
         Returns None when no visible row is selected.
         """
