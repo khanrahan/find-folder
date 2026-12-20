@@ -1,6 +1,6 @@
 """
 Script Name: Find Folder
-Written By: Kieran Hanrahan
+Written by: Kieran Hanrahan
 
 Script Version: 3.0.0
 Flame Version: 2025
